@@ -10,9 +10,9 @@
 -> 编译 bootloader
 -> 用 ST-Link 烧 bootloader
 -> 编译 ArduCopter 主固件
--> 上传 arducopter.apj
+-> 用 ST-Link 烧 arducopter.bin
 -> 加载 bring-up 参数
--> 测 USB、UART5、UART7、I2C1、8 路 PWM
+-> 测 UART5、UART7、I2C1、8 路 PWM
 ```
 
 ## 1. 下载 ArduPilot
@@ -113,7 +113,7 @@ Tools/bootloaders/MyH743JY931PAC1934_bl.bin
 
 烧到 STM32H743VIT6 的 Flash 起始地址。
 
-烧完后复位板子，USB 应该能枚举成 ArduPilot bootloader 设备。
+烧完后复位板子。注意：你的板子没有 USB OTG，所以不要期待电脑枚举 USB bootloader。
 
 ## 7. 编译 ArduCopter 主固件
 
@@ -126,22 +126,29 @@ cd ~/Documents/ardupilot
 成功后主固件在：
 
 ```text
-build/MyH743JY931PAC1934/bin/arducopter.apj
+build/MyH743JY931PAC1934/bin/arducopter.bin
 ```
 
-## 8. 上传主固件
+如果构建目录里也生成 `.apj`，先不用管。你的板子没有 USB OTG，明天第一阶段直接用 `.bin` 和 ST-Link。
 
-方式一：用 Mission Planner / QGroundControl 选择自定义固件：
+## 8. 烧录主固件
+
+你的板子没有 USB OTG，所以不要走 Mission Planner/QGroundControl 的 USB 上传流程。  
+推荐用 ST-Link / STM32CubeProgrammer 直接烧 `.bin`。
+
+烧录文件：
 
 ```text
-build/MyH743JY931PAC1934/bin/arducopter.apj
+build/MyH743JY931PAC1934/bin/arducopter.bin
 ```
 
-方式二：命令行上传：
+烧录地址：
 
-```bash
-./waf copter --upload
+```text
+0x08020000
 ```
+
+原因：`hwdef.dat` 里 `FLASH_RESERVE_START_KB 128`，主固件从 Flash 起始地址后 128KB 开始，也就是 `0x08000000 + 0x20000 = 0x08020000`。
 
 ## 9. 加载 bring-up 参数
 
@@ -160,8 +167,8 @@ defaults-bringup.parm
 它会设置：
 
 ```text
-SERIAL1 = UART5 -> 树莓派 CM5 MAVLink2
-SERIAL2 = UART7 -> JY931 原始串口测试
+SERIAL0 = UART5 -> 树莓派 CM5 MAVLink2
+SERIAL1 = UART7 -> JY931 原始串口测试
 SERVO1-8_FUNCTION = 0 -> 方便 DO_SET_SERVO 测 PWM
 ```
 
@@ -170,9 +177,8 @@ SERVO1-8_FUNCTION = 0 -> 方便 DO_SET_SERVO 测 PWM
 串口：
 
 ```text
-SERIAL0 = USB
-SERIAL1 = UART5 -> 树莓派 CM5
-SERIAL2 = UART7 -> JY931
+SERIAL0 = UART5 -> 树莓派 CM5
+SERIAL1 = UART7 -> JY931
 ```
 
 PWM：
@@ -200,8 +206,8 @@ PAC1934:       0x10
 飞控参数：
 
 ```text
-SERIAL1_PROTOCOL 2
-SERIAL1_BAUD 921
+SERIAL0_PROTOCOL 2
+SERIAL0_BAUD 921
 ```
 
 树莓派 CM5：
@@ -213,7 +219,7 @@ mavproxy.py --master=/dev/serial0,921600
 如果不通，先改 115200：
 
 ```text
-SERIAL1_BAUD 115
+SERIAL0_BAUD 115
 ```
 
 树莓派：
@@ -264,4 +270,3 @@ PAC1934 地址已经确认：
 ```
 
 但要让 ArduPilot 把 PAC1934 当电流计，需要 PAC1934 电池监测驱动和分流电阻参数。
-

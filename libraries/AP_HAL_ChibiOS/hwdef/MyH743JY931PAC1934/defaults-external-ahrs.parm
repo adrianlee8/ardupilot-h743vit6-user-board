@@ -3,16 +3,16 @@
 # Use this only if the UART IMU protocol is supported by ArduPilot's
 # AP_ExternalAHRS backend, or after adding a JY931 backend.
 
-# SERIAL1 is physical UART5 to Raspberry Pi CM5.
-SERIAL1_PROTOCOL 2
-SERIAL1_BAUD 921
-SERIAL1_OPTIONS 0
+# SERIAL0 is physical UART5 to Raspberry Pi CM5.
+SERIAL0_PROTOCOL 2
+SERIAL0_BAUD 921
+SERIAL0_OPTIONS 0
 
-# SERIAL2 is physical UART7 to IMU / ExternalAHRS.
+# SERIAL1 is physical UART7 to IMU / ExternalAHRS.
 # Protocol 36 = AHRS in ArduPilot SerialManager.
-SERIAL2_PROTOCOL 36
-SERIAL2_BAUD 115
-SERIAL2_OPTIONS 0
+SERIAL1_PROTOCOL 36
+SERIAL1_BAUD 115
+SERIAL1_OPTIONS 0
 
 # External AHRS type.
 # Built-in examples in ArduPilot include:

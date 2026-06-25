@@ -2,8 +2,8 @@
 --
 -- Usage:
 -- 1. Set the UART connected to JY931 to SERIALx_PROTOCOL = 28 (Scripting).
---    In this board example, SERIAL2 is UART7.
--- 2. Set SERIAL2_BAUD to the JY931 baud rate, commonly 115.
+--    In this board example, SERIAL1 is UART7.
+-- 2. Set SERIAL1_BAUD to the JY931 baud rate, commonly 115.
 -- 3. Enable scripting: SCR_ENABLE = 1.
 -- 4. Copy this file to the flight controller SD card scripts directory.
 --
@@ -153,4 +153,3 @@ end
 
 gcs:send_text(6, "JY931 UART monitor started")
 return update()
-

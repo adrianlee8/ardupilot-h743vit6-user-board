@@ -13,8 +13,8 @@ GND                 -> GND
 参数：
 
 ```text
-SERIAL1_PROTOCOL 2
-SERIAL1_BAUD 921
+SERIAL0_PROTOCOL 2
+SERIAL0_BAUD 921
 ```
 
 树莓派测试：
@@ -34,15 +34,15 @@ GND                -> GND
 bring-up 参数：
 
 ```text
-SERIAL2_PROTOCOL 28
-SERIAL2_BAUD 115
+SERIAL1_PROTOCOL 28
+SERIAL1_BAUD 115
 SCR_ENABLE 1
 ```
 
 如果已经有 JY931 ExternalAHRS 驱动，再改：
 
 ```text
-SERIAL2_PROTOCOL 36
+SERIAL1_PROTOCOL 36
 EAHRS_TYPE <JY931 对应类型>
 ```
 

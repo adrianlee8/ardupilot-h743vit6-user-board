@@ -1,22 +1,21 @@
 # MyH743JY931PAC1934 bring-up parameters
 #
 # Use this first for bench testing:
-# - USB connection works
 # - Raspberry Pi CM5 sees MAVLink on UART5
 # - UART7 is reserved for scripting/raw JY931 protocol testing
 # - PWM outputs can be tested with DO_SET_SERVO
 
-# SERIAL1 is physical UART5 to Raspberry Pi CM5.
-SERIAL1_PROTOCOL 2
-SERIAL1_BAUD 921
-SERIAL1_OPTIONS 0
+# SERIAL0 is physical UART5 to Raspberry Pi CM5.
+SERIAL0_PROTOCOL 2
+SERIAL0_BAUD 921
+SERIAL0_OPTIONS 0
 
-# SERIAL2 is physical UART7 to JY931.
+# SERIAL1 is physical UART7 to JY931.
 # Protocol 28 = Scripting. This lets a Lua script read raw UART bytes.
 # It does NOT make JY931 a flight-control IMU by itself.
-SERIAL2_PROTOCOL 28
-SERIAL2_BAUD 115
-SERIAL2_OPTIONS 0
+SERIAL1_PROTOCOL 28
+SERIAL1_BAUD 115
+SERIAL1_OPTIONS 0
 
 # Enable Lua scripting for raw UART7 bring-up scripts.
 SCR_ENABLE 1

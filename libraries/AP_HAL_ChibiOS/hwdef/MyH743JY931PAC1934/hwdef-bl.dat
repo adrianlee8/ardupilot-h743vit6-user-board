@@ -1,7 +1,7 @@
 # MyH743JY931PAC1934 hwdef-bl.dat
 #
-# Minimal bootloader definition. Keep bootloader hardware simple:
-# USB, SWD, and optional UART5 upload path.
+# Minimal bootloader definition. This board has no USB OTG, so keep SWD
+# and optional UART5 upload path only.
 
 MCU STM32H7xx STM32H743xx
 APJ_BOARD_ID 9999
@@ -11,14 +11,11 @@ FLASH_RESERVE_START_KB 0
 FLASH_BOOTLOADER_LOAD_KB 128
 OSCILLATOR_HZ 16000000
 
-PA11 OTG_FS_DM OTG1
-PA12 OTG_FS_DP OTG1
 PA13 JTMS-SWDIO SWD
 PA14 JTCK-SWCLK SWD
 
-# SERIAL0 = USB, SERIAL1 = UART5
-SERIAL_ORDER OTG1 UART5
+# SERIAL0 = UART5
+SERIAL_ORDER UART5
 
 PC12 UART5_TX UART5
 PD2  UART5_RX UART5
-

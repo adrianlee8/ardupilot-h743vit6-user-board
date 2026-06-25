@@ -6,7 +6,7 @@
 
 - STM32H743VIT6
 - 16 MHz HSE
-- USB FS
+- SWD/ST-Link only, no USB OTG
 - UART5 到树莓派 CM5
 - UART7 到 JY931
 - I2C1
@@ -51,7 +51,7 @@ ArduPilot 飞控本身通常不依赖环境湿度。可以先把它当 I2C1 外�
 JY931 通过 UART7 接入。板级定义已经完成：
 
 ```text
-SERIAL2 = UART7
+SERIAL1 = UART7
 ```
 
 但 JY931 是否能作为 ArduPilot 主 IMU，取决于 ArduPilot 是否有对应 ExternalAHRS/INS 驱动。
@@ -66,7 +66,7 @@ libraries/AP_ExternalAHRS/AP_ExternalAHRS_JY931.h
 核心工作：
 
 ```text
-1. 从 SERIAL2_PROTOCOL=36 找到 UART7
+1. 从 SERIAL1_PROTOCOL=36 找到 UART7
 2. 读取 JY931 帧
 3. 校验帧头和校验和
 4. 解析 gyro、accel、angle 或 quaternion

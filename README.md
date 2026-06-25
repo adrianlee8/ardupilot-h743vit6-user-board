@@ -4,6 +4,7 @@
 
 - MCU：STM32H743VIT6
 - HSE：16 MHz
+- USB/OTG：没有，只用 ST-Link/SWD
 - UART5：接树莓派 CM5，MAVLink2
 - UART7：接 JY931 IMU
 - I2C1：接温湿度传感器 `0x45`，PAC1934T-I/JQ 电流/功率监测芯片
@@ -32,16 +33,15 @@ tools/
 `hwdef.dat` 使用：
 
 ```text
-SERIAL_ORDER OTG1 UART5 UART7
+SERIAL_ORDER UART5 UART7
 ```
 
 所以参数关系是：
 
 | ArduPilot 参数口 | STM32 外设 | 用途 |
 | --- | --- | --- |
-| `SERIAL0` | USB OTG1 | USB 地面站/上传固件 |
-| `SERIAL1` | UART5 | 树莓派 CM5 MAVLink2 |
-| `SERIAL2` | UART7 | JY931 IMU |
+| `SERIAL0` | UART5 | 树莓派 CM5 MAVLink2 |
+| `SERIAL1` | UART7 | JY931 IMU |
 
 ## I2C 地址
 
@@ -55,6 +55,7 @@ SERIAL_ORDER OTG1 UART5 UART7
 新手建议先看：
 
 ```text
+WHAT_CHANGED_AND_USAGE.md
 INSTALL.md
 ```
 
@@ -79,15 +80,15 @@ cd /path/to/ardupilot
 Tools/scripts/build_bootloaders.py MyH743JY931PAC1934
 ```
 
-第一次烧录 bootloader 后，再上传：
+这块板没有 USB OTG。第一次 bring-up 推荐直接用 ST-Link 烧主固件 `.bin`：
 
 ```text
-build/MyH743JY931PAC1934/bin/arducopter.apj
+build/MyH743JY931PAC1934/bin/arducopter.bin
 ```
 
 ## 重要现实情况
 
-这版是“板级可用版”：USB、UART5、UART7、I2C1、PWM 都已经定义。
+这版是“板级可用版”：SWD、UART5、UART7、I2C1、PWM 都已经定义。
 
 但有两点要分开：
 
