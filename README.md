@@ -8,7 +8,7 @@
 - UART7：接 JY931 IMU
 - I2C1：接温湿度传感器 `0x45`，PAC1934T-I/JQ 电流/功率监测芯片
 - PAC1934 ADDRSEL：接 GND，所以 7-bit I2C 地址为 `0x10`
-- PWM：示例先用 8 路，PA0/PA1/PA2/PA3 对应 TIM5_CH1-4，PE9/PE11/PE13/PE14 对应 TIM1_CH1-4
+- PWM：8 路，PA8/PE11/PE13/PE14/PD14/PD15/PA0/PA1 对应输出 CH1-CH8
 
 > 需要你确认：PWM 引脚、UART5 引脚、UART7 引脚、I2C1 引脚是否和这里示例一致。如果你的原理图不同，只改 `hwdef.dat` 里对应几行。
 
