@@ -10,7 +10,7 @@
 - UART5 到树莓派 CM5
 - UART7 到 JY931
 - I2C1
-- 4 路 PWM
+- 8 路 PWM
 
 这部分属于板级定义，不需要改 ArduPilot 飞控算法。
 
@@ -76,4 +76,3 @@ libraries/AP_ExternalAHRS/AP_ExternalAHRS_JY931.h
 ```
 
 如果 JY931 只输出姿态角，没有高频原始 gyro/accel，不建议直接作为主飞控 IMU。
-

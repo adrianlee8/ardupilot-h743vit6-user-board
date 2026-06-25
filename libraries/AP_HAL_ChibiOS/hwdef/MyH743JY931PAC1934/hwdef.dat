@@ -6,7 +6,7 @@
 # - UART7 to JY931 IMU
 # - I2C1 with humidity/temperature sensor at 0x45
 # - I2C1 with Microchip PAC1934T-I/JQ at 0x10 because ADDRSEL is tied to GND
-# - 4 PWM outputs
+# - 8 PWM outputs
 #
 # Verify every pin against your schematic before flight.
 
@@ -55,6 +55,10 @@ PA0 TIM5_CH1 TIM5 PWM(1) GPIO(50)
 PA1 TIM5_CH2 TIM5 PWM(2) GPIO(51)
 PA2 TIM5_CH3 TIM5 PWM(3) GPIO(52)
 PA3 TIM5_CH4 TIM5 PWM(4) GPIO(53)
+PE9  TIM1_CH1 TIM1 PWM(5) GPIO(54)
+PE11 TIM1_CH2 TIM1 PWM(6) GPIO(55)
+PE13 TIM1_CH3 TIM1 PWM(7) GPIO(56)
+PE14 TIM1_CH4 TIM1 PWM(8) GPIO(57)
 
 # Internal flash parameter storage.
 define HAL_STORAGE_SIZE 32768

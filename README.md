@@ -8,7 +8,7 @@
 - UART7：接 JY931 IMU
 - I2C1：接温湿度传感器 `0x45`，PAC1934T-I/JQ 电流/功率监测芯片
 - PAC1934 ADDRSEL：接 GND，所以 7-bit I2C 地址为 `0x10`
-- PWM：示例先用 PA0/PA1/PA2/PA3，对应 TIM5_CH1-4
+- PWM：示例先用 8 路，PA0/PA1/PA2/PA3 对应 TIM5_CH1-4，PE9/PE11/PE13/PE14 对应 TIM1_CH1-4
 
 > 需要你确认：PWM 引脚、UART5 引脚、UART7 引脚、I2C1 引脚是否和这里示例一致。如果你的原理图不同，只改 `hwdef.dat` 里对应几行。
 
@@ -91,4 +91,3 @@ build/MyH743JY931PAC1934/bin/arducopter.apj
 先用 `defaults-bringup.parm` 做硬件连通测试。确认 JY931 协议和 PAC1934 分流电阻后，再做真正飞控集成。
 
 `tools/jy931_uart_monitor.lua` 可以在 bring-up 阶段读取 UART7 上 JY931 的常见 `0x55` 帧，并把角度/加速度/角速度打印到地面站消息。它只用于确认串口和数据帧，不会把 JY931 接入 EKF。
-
