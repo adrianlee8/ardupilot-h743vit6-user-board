@@ -1,0 +1,66 @@
+# MyH743JY931PAC1934 hwdef.dat
+#
+# Custom STM32H743VIT6 board:
+# - 16 MHz HSE
+# - UART5 to Raspberry Pi CM5 for MAVLink2
+# - UART7 to JY931 IMU
+# - I2C1 with humidity/temperature sensor at 0x45
+# - I2C1 with Microchip PAC1934T-I/JQ at 0x10 because ADDRSEL is tied to GND
+# - 4 PWM outputs
+#
+# Verify every pin against your schematic before flight.
+
+MCU STM32H7xx STM32H743xx
+APJ_BOARD_ID 9999
+
+FLASH_SIZE_KB 2048
+FLASH_RESERVE_START_KB 128
+OSCILLATOR_HZ 16000000
+
+# USB FS
+PA11 OTG_FS_DM OTG1
+PA12 OTG_FS_DP OTG1
+
+# SWD debug
+PA13 JTMS-SWDIO SWD
+PA14 JTCK-SWCLK SWD
+
+# Serial mapping:
+# SERIAL0 = USB OTG1
+# SERIAL1 = UART5, Raspberry Pi CM5 MAVLink2
+# SERIAL2 = UART7, JY931 IMU
+SERIAL_ORDER OTG1 UART5 UART7
+
+# UART5 to Raspberry Pi CM5.
+# Common STM32H743 UART5 pins. Change if your board uses different pins.
+PC12 UART5_TX UART5
+PD2  UART5_RX UART5
+
+# UART7 to JY931 IMU.
+# Common STM32H743 UART7 pins. Change if your board uses different pins.
+PE8 UART7_TX UART7
+PE7 UART7_RX UART7
+
+# I2C1 bus.
+# Devices expected:
+# - humidity/temperature sensor at 7-bit address 0x45
+# - Microchip PAC1934 at 7-bit address 0x10, ADDRSEL tied to GND
+PB8 I2C1_SCL I2C1
+PB9 I2C1_SDA I2C1
+I2C_ORDER I2C1
+
+# PWM outputs.
+# Replace these with your fixed PWM pins if your schematic differs.
+PA0 TIM5_CH1 TIM5 PWM(1) GPIO(50)
+PA1 TIM5_CH2 TIM5 PWM(2) GPIO(51)
+PA2 TIM5_CH3 TIM5 PWM(3) GPIO(52)
+PA3 TIM5_CH4 TIM5 PWM(4) GPIO(53)
+
+# Internal flash parameter storage.
+define HAL_STORAGE_SIZE 32768
+
+# Leave full ExternalAHRS backends enabled on H743-class boards.
+define AP_EXTERNAL_AHRS_ENABLED 1
+
+# Enable scripting for UART7 bring-up scripts on H743-class boards.
+define AP_SCRIPTING_ENABLED 1

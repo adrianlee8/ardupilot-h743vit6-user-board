@@ -1,0 +1,38 @@
+# MyH743JY931PAC1934 ExternalAHRS parameters
+#
+# Use this only if the UART IMU protocol is supported by ArduPilot's
+# AP_ExternalAHRS backend, or after adding a JY931 backend.
+
+# SERIAL1 is physical UART5 to Raspberry Pi CM5.
+SERIAL1_PROTOCOL 2
+SERIAL1_BAUD 921
+SERIAL1_OPTIONS 0
+
+# SERIAL2 is physical UART7 to IMU / ExternalAHRS.
+# Protocol 36 = AHRS in ArduPilot SerialManager.
+SERIAL2_PROTOCOL 36
+SERIAL2_BAUD 115
+SERIAL2_OPTIONS 0
+
+# External AHRS type.
+# Built-in examples in ArduPilot include:
+# 0 None
+# 1 VectorNav
+# 2 MicroStrain5
+# 5 InertialLabs
+# 6 Trimble GSOF
+# 7 MicroStrain7
+# 8 SBG
+# 11 SensAItion
+#
+# JY931 is not set here because it needs confirmation/driver support.
+EAHRS_TYPE 0
+EAHRS_RATE 100
+EAHRS_SENSORS 15
+
+# Bench PWM testing only.
+SERVO1_FUNCTION 0
+SERVO2_FUNCTION 0
+SERVO3_FUNCTION 0
+SERVO4_FUNCTION 0
+
