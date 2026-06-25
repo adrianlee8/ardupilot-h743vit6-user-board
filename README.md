@@ -52,6 +52,12 @@ SERIAL_ORDER OTG1 UART5 UART7
 
 ## 使用方式
 
+新手建议先看：
+
+```text
+INSTALL.md
+```
+
 把这个目录里的板级文件复制到 ArduPilot 源码：
 
 ```bash
